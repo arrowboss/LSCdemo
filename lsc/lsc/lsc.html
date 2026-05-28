@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salesforce Life Sciences Cloud — Platform Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root {
+  --bg:        #0d0f12;
+  --bg2:       #131619;
+  --surface:   #191d22;
+  --surface2:  #1f2530;
+  --surface3:  #252c38;
+  --border:    rgba(255,255,255,0.07);
+  --border-md: rgba(255,255,255,0.12);
+  --border-hi: rgba(255,255,255,0.18);
+  --text:      #e8ecf2;
+  --text-muted:#8d97a8;
+  --text-faint:#50596a;
+
+  --blue:      #4a9eff;
+  --blue-bg:   rgba(74,158,255,0.12);
+  --blue-dim:  rgba(74,158,255,0.07);
+  --teal:      #2ec4a0;
+  --teal-bg:   rgba(46,196,160,0.12);
+  --teal-dim:  rgba(46,196,160,0.07);
+  --purple:    #a78bfa;
+  --purple-bg: rgba(167,139,250,0.12);
+  --purple-dim:rgba(167,139,250,0.07);
+  --coral:     #f87171;
+  --coral-bg:  rgba(248,113,113,0.12);
+  --coral-dim: rgba(248,113,113,0.07);
+  --amber:     #fbbf24;
+  --amber-bg:  rgba(251,191,36,0.12);
+  --amber-dim: rgba(251,191,36,0.07);
+  --green:     #4ade80;
+  --green-bg:  rgba(74,222,128,0.12);
+  --green-dim: rgba(74,222,128,0.07);
+  --violet:    #c084fc;
+  --violet-bg: rgba(192,132,252,0.12);
+  --violet-dim:rgba(192,132,252,0.07);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:15px;
+  line-height:1.65;
+  min-height:100vh;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  padding:0 48px;
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;gap:20px;
+  height:62px;
+}
+.logo {
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;flex-shrink:0;
+}
+.logo-icon {
+  width:32px;height:32px;
+  background:linear-gradient(135deg,#1a4a8a,#0e6a55);
+  border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-icon i{color:#fff;font-size:18px;}
+.logo-name{font-size:14px;font-weight:600;color:var(--text);}
+.logo-sub{font-size:11px;color:var(--text-faint);margin-top:-2px;}
+.hdivider{width:1px;height:26px;background:var(--border-md);}
+.hbadge{
+  font-size:11px;font-weight:500;letter-spacing:.04em;
+  background:var(--blue-bg);color:var(--blue);
+  padding:3px 10px;border-radius:20px;
+  border:1px solid rgba(74,158,255,.2);
+}
+.tab-bar{display:flex;gap:3px;margin-left:auto;}
+.tab-btn{
+  padding:7px 18px;font-size:13.5px;font-weight:500;
+  color:var(--text-muted);background:transparent;
+  border:1px solid transparent;border-radius:var(--radius-md);
+  cursor:pointer;transition:all .18s;
+  font-family:'DM Sans',sans-serif;
+  display:flex;align-items:center;gap:7px;
+}
+.tab-btn:hover{background:var(--surface2);color:var(--text);}
+.tab-btn.active{
+  background:var(--surface2);color:var(--text);
+  border-color:var(--border-md);
+}
+.tab-btn i{font-size:16px;}
+
+/* ── TABS ── */
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* ── HERO ── */
+.hero{padding:52px 48px 32px;max-width:1240px;margin:0 auto;}
+.hero-eyebrow{
+  font-size:11px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--blue);
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.hero-eyebrow::before{content:'';width:18px;height:2px;background:var(--blue);border-radius:2px;}
+.hero h1{
+  font-family:'DM Serif Display',serif;
+  font-size:40px;font-weight:400;line-height:1.15;
+  color:var(--text);max-width:680px;margin-bottom:16px;
+}
+.hero h1 em{color:var(--teal);font-style:italic;}
+.hero-desc{font-size:15px;color:var(--text-muted);max-width:620px;line-height:1.7;}
+
+/* ── STAT BAR ── */
+.stat-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  max-width:1240px;margin:0 auto 44px;padding:0 48px;
+  gap:12px;
+}
+.stat-cell{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:18px 20px;
+}
+.stat-num{font-size:26px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.stat-lbl{font-size:12px;color:var(--text-muted);}
+
+/* ── LEGEND ── */
+.legend{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  max-width:1240px;margin:0 auto 24px;padding:0 48px;
+}
+.leg-label{font-size:12px;color:var(--text-faint);font-weight:500;margin-right:2px;}
+
+/* ── TAG PILLS ── */
+.tag{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;letter-spacing:.03em;}
+.tag.hc    {background:var(--blue-bg);  color:var(--blue);  border:1px solid rgba(74,158,255,.2);}
+.tag.lsc   {background:var(--teal-bg);  color:var(--teal);  border:1px solid rgba(46,196,160,.2);}
+.tag.shared{background:var(--purple-bg);color:var(--purple);border:1px solid rgba(167,139,250,.2);}
+.tag.medtech{background:var(--coral-bg);color:var(--coral); border:1px solid rgba(248,113,113,.2);}
+.tag.patient{background:var(--amber-bg);color:var(--amber); border:1px solid rgba(251,191,36,.2);}
+.tag.clinical{background:var(--green-bg);color:var(--green);border:1px solid rgba(74,222,128,.2);}
+
+/* ── FILTER PILLS ── */
+.filter-row{
+  display:flex;flex-wrap:wrap;gap:7px;
+  max-width:1240px;margin:0 auto 28px;padding:0 48px;
+}
+.fpill{
+  font-size:13px;font-weight:500;
+  padding:6px 16px;border-radius:20px;
+  border:1px solid var(--border-md);background:var(--surface);
+  color:var(--text-muted);cursor:pointer;transition:all .18s;
+  display:flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;
+}
+.fpill:hover{border-color:var(--border-hi);color:var(--text);}
+.fpill.active{background:var(--surface3);color:var(--text);border-color:var(--border-hi);}
+.fpill i{font-size:15px;}
+
+/* ── SEARCH ── */
+.search-wrap{
+  max-width:1240px;margin:0 auto 28px;padding:0 48px;
+}
+.search-inner{position:relative;max-width:340px;}
+.search-inner i{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  font-size:15px;color:var(--text-faint);pointer-events:none;
+}
+.search-input{
+  width:100%;padding:9px 14px 9px 36px;
+  border:1px solid var(--border-md);border-radius:var(--radius-md);
+  font-size:13.5px;font-family:'DM Sans',sans-serif;
+  background:var(--surface);color:var(--text);outline:none;
+  transition:border .18s;
+}
+.search-input:focus{border-color:var(--blue);}
+.search-input::placeholder{color:var(--text-faint);}
+
+/* ── SECTION ── */
+.section{max-width:1240px;margin:0 auto;padding:0 48px 48px;}
+.sec-header{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:20px;padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.sec-icon{
+  width:34px;height:34px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sec-icon i{font-size:18px;}
+.sec-title{font-size:16px;font-weight:600;color:var(--text);}
+.sec-count{
+  font-size:11px;color:var(--text-faint);
+  background:var(--surface2);padding:3px 9px;
+  border-radius:20px;margin-left:auto;
+  border:1px solid var(--border);
+}
+
+/* ── OBJECT GRID ── */
+.obj-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:12px;
+}
+.obj-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:18px 18px 16px;
+  transition:all .2s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.obj-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  border-radius:2px 2px 0 0;
+}
+.obj-card.c-blue::after  {background:var(--blue);}
+.obj-card.c-teal::after  {background:var(--teal);}
+.obj-card.c-purple::after{background:var(--purple);}
+.obj-card.c-coral::after {background:var(--coral);}
+.obj-card.c-amber::after {background:var(--amber);}
+.obj-card.c-green::after {background:var(--green);}
+.obj-card.c-violet::after{background:var(--violet);}
+.obj-card:hover{
+  border-color:var(--border-hi);
+  background:var(--surface2);
+  transform:translateY(-2px);
+}
+.obj-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:9px;}
+.obj-ico{
+  width:33px;height:33px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+}
+.obj-ico i{font-size:17px;}
+.c-blue   .obj-ico{background:var(--blue-bg);  color:var(--blue);}
+.c-teal   .obj-ico{background:var(--teal-bg);  color:var(--teal);}
+.c-purple .obj-ico{background:var(--purple-bg);color:var(--purple);}
+.c-coral  .obj-ico{background:var(--coral-bg); color:var(--coral);}
+.c-amber  .obj-ico{background:var(--amber-bg); color:var(--amber);}
+.c-green  .obj-ico{background:var(--green-bg); color:var(--green);}
+.c-violet .obj-ico{background:var(--violet-bg);color:var(--violet);}
+.obj-name{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.obj-api{font-size:10.5px;color:var(--text-faint);letter-spacing:.02em;}
+.obj-desc{font-size:12.5px;color:var(--text-muted);line-height:1.6;margin-bottom:11px;}
+.obj-tags{display:flex;flex-wrap:wrap;gap:5px;}
+
+/* ── EMPTY ── */
+.empty-state{
+  text-align:center;padding:64px 20px;color:var(--text-muted);
+  font-size:14px;display:none;max-width:1240px;margin:0 auto;
+}
+.empty-state i{font-size:40px;display:block;margin-bottom:12px;color:var(--text-faint);}
+
+/* ══ FUNCTIONALITY TAB ══ */
+.func-hero{padding:52px 48px 32px;max-width:1240px;margin:0 auto;}
+.func-grid{
+  display:grid;grid-template-columns:1fr;gap:16px;
+  max-width:1240px;margin:0 auto;padding:0 48px 56px;
+}
+.func-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-xl);overflow:hidden;
+  transition:border-color .2s;
+}
+.func-card:hover{border-color:var(--border-md);}
+.func-card-hdr{
+  padding:22px 24px;display:flex;align-items:flex-start;gap:16px;
+  cursor:pointer;user-select:none;
+}
+.func-ico{
+  width:46px;height:46px;border-radius:var(--radius-md);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.func-ico i{font-size:22px;}
+.func-ico.blue  {background:var(--blue-bg);  color:var(--blue);}
+.func-ico.teal  {background:var(--teal-bg);  color:var(--teal);}
+.func-ico.purple{background:var(--purple-bg);color:var(--purple);}
+.func-ico.coral {background:var(--coral-bg); color:var(--coral);}
+.func-ico.amber {background:var(--amber-bg); color:var(--amber);}
+.func-ico.green {background:var(--green-bg); color:var(--green);}
+.func-ico.violet{background:var(--violet-bg);color:var(--violet);}
+.func-title{font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.func-sub{font-size:13px;color:var(--text-muted);line-height:1.55;}
+.func-chev{
+  margin-left:auto;font-size:20px;color:var(--text-faint);
+  transition:transform .25s;flex-shrink:0;margin-top:2px;
+}
+.func-card.open .func-chev{transform:rotate(180deg);}
+.func-body{display:none;border-top:1px solid var(--border);}
+.func-card.open .func-body{display:block;}
+.func-body-inner{
+  padding:24px 24px 24px 86px;
+  display:grid;grid-template-columns:1fr 1fr;gap:22px;
+}
+.func-how h4,.func-ex h4{
+  font-size:10.5px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--text-faint);margin-bottom:12px;
+}
+.func-how p{font-size:13.5px;color:var(--text-muted);line-height:1.68;margin-bottom:10px;}
+.func-ex{
+  background:var(--surface2);border-radius:var(--radius-lg);
+  padding:18px 20px;border:1px solid var(--border);
+}
+.example-flow{display:flex;flex-direction:column;gap:10px;}
+.flow-step{display:flex;align-items:flex-start;gap:10px;}
+.snum{
+  width:22px;height:22px;border-radius:50%;
+  font-size:11px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+}
+.snum.blue  {background:var(--blue-bg);  color:var(--blue);}
+.snum.teal  {background:var(--teal-bg);  color:var(--teal);}
+.snum.purple{background:var(--purple-bg);color:var(--purple);}
+.snum.coral {background:var(--coral-bg); color:var(--coral);}
+.snum.amber {background:var(--amber-bg); color:var(--amber);}
+.snum.green {background:var(--green-bg); color:var(--green);}
+.snum.violet{background:var(--violet-bg);color:var(--violet);}
+.stxt{font-size:13px;color:var(--text-muted);line-height:1.55;}
+.stxt strong{color:var(--text);font-weight:500;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.chip{
+  font-size:11px;font-weight:500;
+  padding:4px 10px;border-radius:20px;
+  background:var(--surface3);border:1px solid var(--border-md);
+  color:var(--text-muted);display:flex;align-items:center;gap:4px;
+}
+.chip i{font-size:13px;}
+
+@media(max-width:900px){
+  .site-header{padding:0 16px;}
+  .hero,.stat-row,.section,.legend,.search-wrap,.filter-row,.func-hero,.func-grid{
+    padding-left:16px;padding-right:16px;
+  }
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .func-body-inner{grid-template-columns:1fr;padding:16px;}
+  .tab-btn span{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">
+    <div class="logo-icon"><i class="ti ti-dna-2"></i></div>
+    <div>
+      <div class="logo-name">Life Sciences Cloud</div>
+      <div class="logo-sub">Salesforce Platform</div>
+    </div>
+  </div>
+  <div class="hdivider"></div>
+  <span class="hbadge">Reference Guide</span>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('objects',this)">
+      <i class="ti ti-database"></i><span>Standard Objects</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('features',this)">
+      <i class="ti ti-sparkles"></i><span>Built-in Functionality</span>
+    </button>
+  </div>
+</header>
+
+
+<!-- ══════════════ TAB 1: OBJECTS ══════════════ -->
+<div id="tab-objects" class="tab-content active">
+
+  <div class="hero">
+    <div class="hero-eyebrow">LSC Standard Objects</div>
+    <h1>The data model powering <em>life sciences</em> at scale</h1>
+    <p class="hero-desc">A curated overview of the most important objects in Salesforce Life Sciences Cloud — grouped by domain, with clarity on what each enables and whether it originates from Health Cloud or is LSC-specific.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-cell">
+      <div class="stat-num">200+</div>
+      <div class="stat-lbl">Standard Objects in LSC</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">4</div>
+      <div class="stat-lbl">Core Engagement Domains</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">~60</div>
+      <div class="stat-lbl">Health Cloud Shared Objects</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">FHIR R4</div>
+      <div class="stat-lbl">Interoperability Standard</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="leg-label">Origin:</span>
+    <span class="tag hc">Health Cloud</span>
+    <span class="tag lsc">LSC Specific</span>
+    <span class="tag shared">HC + LSC Shared</span>
+    <span class="tag medtech">MedTech</span>
+    <span class="tag patient">Patient Engagement</span>
+    <span class="tag clinical">Clinical Engagement</span>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-inner">
+      <i class="ti ti-search"></i>
+      <input class="search-input" type="text" id="obj-search" placeholder="Search objects…" oninput="applyFilters()">
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <button class="fpill active" onclick="setcat('all',this)"><i class="ti ti-layout-grid"></i> All</button>
+    <button class="fpill" onclick="setcat('patient',this)"><i class="ti ti-heart-rate-monitor"></i> Patient Engagement</button>
+    <button class="fpill" onclick="setcat('clinical',this)"><i class="ti ti-stethoscope"></i> Clinical</button>
+    <button class="fpill" onclick="setcat('customer',this)"><i class="ti ti-briefcase"></i> Customer Engagement</button>
+    <button class="fpill" onclick="setcat('medtech',this)"><i class="ti ti-device-medical"></i> MedTech</button>
+    <button class="fpill" onclick="setcat('provider',this)"><i class="ti ti-user-heart"></i> Provider Data</button>
+    <button class="fpill" onclick="setcat('inventory',this)"><i class="ti ti-package"></i> Inventory & Product</button>
+    <button class="fpill" onclick="setcat('territory',this)"><i class="ti ti-map"></i> Territory & Planning</button>
+  </div>
+
+  <!-- PATIENT ENGAGEMENT -->
+  <div class="section" data-scat="patient">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:var(--amber-bg);"><i class="ti ti-heart-rate-monitor" style="color:var(--amber);"></i></div>
+      <div class="sec-title">Patient Engagement</div>
+      <div class="sec-count">10 objects</div>
+    </div>
+    <div class="obj-grid">
+
+      <div class="obj-card c-teal" data-cat="patient" data-kw="careprogram patient support hub service program enrollment specialty drug">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-activity-heartbeat"></i></div>
+          <div><div class="obj-name">CareProgram</div><div class="obj-api">CareProgram</div></div></div>
+        <p class="obj-desc">Central object for a patient support or hub service program (e.g., specialty drug access program). Links enrollees, providers, sites, goals, and products for end-to-end patient journey management.</p>
+        <div class="obj-tags"><span class="tag shared">HC + LSC Shared</span><span class="tag patient">Patient</span></div>
+      </div>
+
+      <div class="obj-card c-amber" data-cat="patient" data-kw="careprogramenrollee patient enrollment status journey">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-user-plus"></i></div>
+          <div><div class="obj-name">CareProgramEnrollee</div><div class="obj-api">CareProgramEnrollee</div></div></div>
+        <p class="obj-desc">Tracks an individual patient enrolled in a CareProgram — enrollment status, dates, and links to all activities performed for that patient within the program lifecycle.</p>
+        <div class="obj-tags"><span class="tag shared">HC + LSC Shared</span><span class="tag patient">Patient</span></div>
+      </div>
+
+      <div class="obj-card c-blue" data-cat="patient" data-kw="careprogramenrolleeproduct therapy drug product specialty">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-pill"></i></div>
+          <div><div class="obj-name">CareProgramEnrolleeProduct</div><div class="obj-api">CareProgramEnrolleeProduct</div></div></div>
+        <p class="obj-desc">Associates a specific drug or product with an enrollee within a program. Ties fulfillment, copay, and adherence workflows to the correct therapy being managed.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span><span class="tag patient">Patient</span></div>
+      </div>
+
+      <div class="obj-card c-blue" data-cat="patient" data-kw="carebenefitverifyrequest benefits verification BV insurance payer coverage">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-shield-check"></i></div>
+          <div><div class="obj-name">CareBenefitVerifyRequest</div><div class="obj-api">CareBenefitVerifyRequest</div></div></div>
+        <p class="obj-desc">Stores a benefits verification (BV) request for a patient-product pair. Captures payer, plan, coverage results, and prior auth requirements — foundational for all hub services workflows.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span><span class="tag patient">Patient</span></div>
+      </div>
+
+      <div class="obj-card c-coral" data-cat="patient" data-kw="carepreauth prior authorization PA payer approval denial">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-file-certificate"></i></div>
+          <div><div class="obj-name">CarePreauth</div><div class="obj-api">CarePreauth</div></div></div>
+        <p class="obj-desc">Manages a prior authorization (PA) request lifecycle from submission through approval or denial. Tracks PA number, payer response, validity dates, and links to enrollee and product.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span><span class="tag patient">Patient</span></div>
+      </div>
+
+      <div class="obj-card c-purple" data-cat="patient" data-kw="carebarrier adherence barrier obstacle insurance cost side effect">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-barrier-block"></i></div>
+          <div><div class="obj-name">CareBarrier</div><div class="obj-api">CareBarrier</div></div></div>
+        <p class="obj-desc">Records obstacles preventing a patient from starting or continuing therapy — insurance denial, cost, side effects. Enables case managers to intervene, resolve, and track barrier outcomes.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span><span class="tag patient">Patient</span></div>
+      </div>
+
+      <div class="obj-card c-amber" data-cat="patient" data-kw="careprogramassistance financial copay PAP free drug grant assistance">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-currency-dollar"></i></div>
+          <div><div class="obj-name">CareProgramAssistance</div><div class="obj-api">CareProgramAssistance</div></div></div>
+        <p class="obj-desc">Records financial assistance granted to an enrollee — copay cards, free drug, patient assistance programs. Tracks amounts, dates, and reconciliation for specialty pharma reporting.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span><span class="tag patient">Patient</span></div>
+      </div>
+
+      <div class="obj-card c-teal" data-cat="patient" data-kw="careprogramgoal outcome adherence refill goal target measurement">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-target"></i></div>
+          <div><div class="obj-name">CareProgramGoal</div><div class="obj-api">CareProgramGoal</div></div></div>
+        <p class="obj-desc">Defines a measurable therapy or adherence goal for a program (e.g., 80% refill adherence). Supports outcome measurement and program effectiveness reporting.</p>
+        <div class="obj-tags"><span class="tag shared">HC + LSC Shared</span><span class="tag patient">Patient</span></div>
+      </div>
+
+      <div class="obj-card c-green" data-cat="patient" data-kw="careprogramenrollmentcard enrollment card ID patient card">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-credit-card"></i></div>
+          <div><div class="obj-name">CareProgramEnrollmentCard</div><div class="obj-api">CareProgramEnrollmentCard</div></div></div>
+        <p class="obj-desc">Represents the patient's enrollment card for a program — card number, expiry, benefit limits remaining. Used for copay programs where the card balance is tracked per refill.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span><span class="tag patient">Patient</span></div>
+      </div>
+
+      <div class="obj-card c-violet" data-cat="patient" data-kw="coveragebenefit coverage plan benefit insurance deductible copay coinsurance">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-file-invoice"></i></div>
+          <div><div class="obj-name">CoverageBenefit</div><div class="obj-api">CoverageBenefit</div></div></div>
+        <p class="obj-desc">Stores the insurance coverage details returned from a BV — deductible, out-of-pocket max, copay, coinsurance, and formulary tier. Drives financial counseling and patient out-of-pocket estimates.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span><span class="tag patient">Patient</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CLINICAL ENGAGEMENT -->
+  <div class="section" data-scat="clinical">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:var(--green-bg);"><i class="ti ti-stethoscope" style="color:var(--green);"></i></div>
+      <div class="sec-title">Clinical Engagement</div>
+      <div class="sec-count">10 objects</div>
+    </div>
+    <div class="obj-grid">
+
+      <div class="obj-card c-green" data-cat="clinical" data-kw="clinicalencounter visit encounter FHIR inpatient outpatient telehealth">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-calendar-event"></i></div>
+          <div><div class="obj-name">ClinicalEncounter</div><div class="obj-api">ClinicalEncounter</div></div></div>
+        <p class="obj-desc">Stores a clinical visit or encounter (inpatient, outpatient, telehealth). Maps to FHIR Encounter. Captures dates, class, status, providers, and linked diagnoses — core to EHR integration.</p>
+        <div class="obj-tags"><span class="tag hc">Health Cloud</span><span class="tag clinical">Clinical</span></div>
+      </div>
+
+      <div class="obj-card c-blue" data-cat="clinical" data-kw="clinicalservicerequest order lab imaging radiology referral FHIR">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-clipboard-list"></i></div>
+          <div><div class="obj-name">ClinicalServiceRequest</div><div class="obj-api">ClinicalServiceRequest</div></div></div>
+        <p class="obj-desc">Represents a clinical order for lab tests, imaging, referrals, or procedures. Maps to FHIR ServiceRequest. Enables clinical trial pre-screening and care path orchestration.</p>
+        <div class="obj-tags"><span class="tag hc">Health Cloud</span><span class="tag clinical">Clinical</span></div>
+      </div>
+
+      <div class="obj-card c-purple" data-cat="clinical" data-kw="medicationrequest prescription order prescribing FHIR drug dose">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-prescription"></i></div>
+          <div><div class="obj-name">MedicationRequest</div><div class="obj-api">MedicationRequest</div></div></div>
+        <p class="obj-desc">Records a prescription or medication order. Maps to FHIR MedicationRequest. Tracks prescriber, drug, dosage, and dispense instructions — critical for specialty drug programs and adherence monitoring.</p>
+        <div class="obj-tags"><span class="tag hc">Health Cloud</span><span class="tag clinical">Clinical</span></div>
+      </div>
+
+      <div class="obj-card c-coral" data-cat="clinical" data-kw="medicationstatement medication history adherence FHIR reported observed">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-notes-medical"></i></div>
+          <div><div class="obj-name">MedicationStatement</div><div class="obj-api">MedicationStatement</div></div></div>
+        <p class="obj-desc">Documents a patient's reported or observed medication-taking history. Used to assess therapy adherence and identify gaps. Maps to FHIR MedicationStatement.</p>
+        <div class="obj-tags"><span class="tag hc">Health Cloud</span><span class="tag clinical">Clinical</span></div>
+      </div>
+
+      <div class="obj-card c-teal" data-cat="clinical" data-kw="healthcondition diagnosis condition ICD eligibility screening">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-virus"></i></div>
+          <div><div class="obj-name">HealthCondition</div><div class="obj-api">HealthCondition</div></div></div>
+        <p class="obj-desc">Stores a diagnosed or reported patient condition with ICD code, onset date, and clinical status. Powers eligibility screening for clinical trials and care program enrollment criteria.</p>
+        <div class="obj-tags"><span class="tag hc">Health Cloud</span><span class="tag clinical">Clinical</span></div>
+      </div>
+
+      <div class="obj-card c-blue" data-cat="clinical" data-kw="adverseevententry adverse event pharmacovigilance safety AE drug reaction">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-alert-triangle"></i></div>
+          <div><div class="obj-name">AdverseEventEntry</div><div class="obj-api">AdverseEventEntry</div></div></div>
+        <p class="obj-desc">Captures adverse event (AE) reports for pharmacovigilance — event description, seriousness, suspect product, and outcome. Supports FDA MedWatch and E2B regulatory reporting workflows.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span><span class="tag clinical">Clinical</span></div>
+      </div>
+
+      <div class="obj-card c-green" data-cat="clinical" data-kw="researchstudy clinical trial study protocol phase">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-flask"></i></div>
+          <div><div class="obj-name">ResearchStudy</div><div class="obj-api">ResearchStudy</div></div></div>
+        <p class="obj-desc">Represents a clinical trial or research study. Stores protocol, phase, status, and regulatory details. Maps to FHIR ResearchStudy — central to site activation and study management workflows.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span><span class="tag clinical">Clinical</span></div>
+      </div>
+
+      <div class="obj-card c-blue" data-cat="clinical" data-kw="researchstudycandidate patient candidate screening eligibility consent recruitment">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-user-search"></i></div>
+          <div><div class="obj-name">ResearchStudyCandidate</div><div class="obj-api">ResearchStudyCandidate</div></div></div>
+        <p class="obj-desc">Links a patient to a ResearchStudy as an enrollment candidate. Tracks screening status, eligibility evaluation, and consent — enabling patient identification and recruitment pipeline management.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span><span class="tag clinical">Clinical</span></div>
+      </div>
+
+      <div class="obj-card c-amber" data-cat="clinical" data-kw="patientimmunization immunization vaccine history FHIR protocol">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-syringe"></i></div>
+          <div><div class="obj-name">PatientImmunization</div><div class="obj-api">PatientImmunization</div></div></div>
+        <p class="obj-desc">Records a patient's vaccination history with vaccine, lot number, date administered, and site. Maps to FHIR Immunization. Relevant for vaccine access programs and post-market surveillance.</p>
+        <div class="obj-tags"><span class="tag hc">Health Cloud</span><span class="tag clinical">Clinical</span></div>
+      </div>
+
+      <div class="obj-card c-teal" data-cat="clinical" data-kw="allergyintolerance allergy drug allergy contraindication FHIR">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-shield-x"></i></div>
+          <div><div class="obj-name">AllergyIntolerance</div><div class="obj-api">AllergyIntolerance</div></div></div>
+        <p class="obj-desc">Stores known drug allergies and intolerances for a patient. Maps to FHIR AllergyIntolerance. Used in clinical decision support to flag contraindications during care program enrollment and medication management.</p>
+        <div class="obj-tags"><span class="tag hc">Health Cloud</span><span class="tag clinical">Clinical</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CUSTOMER ENGAGEMENT -->
+  <div class="section" data-scat="customer">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:var(--blue-bg);"><i class="ti ti-briefcase" style="color:var(--blue);"></i></div>
+      <div class="sec-title">Customer Engagement — Sales &amp; Medical Affairs</div>
+      <div class="sec-count">10 objects</div>
+    </div>
+    <div class="obj-grid">
+
+      <div class="obj-card c-blue" data-cat="customer" data-kw="providervisit call detail rep sales visit field HCP">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-walk"></i></div>
+          <div><div class="obj-name">ProviderVisit</div><div class="obj-api">ProviderVisit</div></div></div>
+        <p class="obj-desc">Records a field rep's call or visit to a healthcare provider — captures date, time, attendees, products detailed, and samples dropped. The core activity record replacing legacy "Call" objects.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-teal" data-cat="customer" data-kw="providervisitproddetailing product detail message key message priority">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-speakerphone"></i></div>
+          <div><div class="obj-name">ProviderVisitProdDetailing</div><div class="obj-api">ProviderVisitProdDetailing</div></div></div>
+        <p class="obj-desc">Tracks product detailing during a provider visit — which product was discussed, at what priority, and what key message was delivered. Used for call reporting and field force effectiveness analysis.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-purple" data-cat="customer" data-kw="providervisitprodiscussion MSL medical discussion scientific conversation">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-message-dots"></i></div>
+          <div><div class="obj-name">ProviderVisitProdDiscussion</div><div class="obj-api">ProviderVisitProdDiscussion</div></div></div>
+        <p class="obj-desc">Captures in-depth product or scientific discussions during a visit — typically used by MSLs. Records the topic, discussion content, and follow-up actions distinct from standard commercial detailing.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-coral" data-cat="customer" data-kw="mngevent event speaker program advisory board medical education">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-presentation"></i></div>
+          <div><div class="obj-name">MngEvent</div><div class="obj-api">MngEvent</div></div></div>
+        <p class="obj-desc">Manages speaker programs, advisory boards, and medical education events. Tracks event type, budget, participants, products, and compliance requirements end-to-end with spend allocation per HCP.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-amber" data-cat="customer" data-kw="activityplan call plan cycle territory frequency goals">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-list-check"></i></div>
+          <div><div class="obj-name">ActivityPlan</div><div class="obj-api">ActivityPlan</div></div></div>
+        <p class="obj-desc">Defines a structured call planning cycle for a territory — target accounts, call frequency goals, and time periods. Drives rep productivity and is the basis for actual vs. planned call cycle reporting.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-blue" data-cat="customer" data-kw="medicalinsight insight feedback MSL medical affairs field intelligence KOL">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-brain"></i></div>
+          <div><div class="obj-name">MedicalInsight</div><div class="obj-api">MedicalInsight</div></div></div>
+        <p class="obj-desc">Captures qualitative insights gathered by MSLs or field teams from HCP conversations. Links insights to products and accounts, enabling medical affairs intelligence to flow back to the organization.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-green" data-cat="customer" data-kw="expense spend meal consulting honorarium sunshine aggregate">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-receipt"></i></div>
+          <div><div class="obj-name">Expense</div><div class="obj-api">Expense</div></div></div>
+        <p class="obj-desc">Tracks transfers of value to HCPs — meals, speaker fees, consulting payments. Feeds into aggregate spend reporting and supports Sunshine Act (CMS Open Payments) compliance reporting.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-violet" data-cat="customer" data-kw="presentation CLM e-detail closed loop marketing slide deck content">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-device-tablet"></i></div>
+          <div><div class="obj-name">Presentation</div><div class="obj-api">Presentation</div></div></div>
+        <p class="obj-desc">Stores a CLM (Closed Loop Marketing) presentation deck. Linked to ProviderVisit to track which slides were shown, dwell time, and what content drove engagement — informing future content strategy.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-teal" data-cat="customer" data-kw="actionablelist daily list smart list target HCP prioritized accounts">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-layout-list"></i></div>
+          <div><div class="obj-name">ActionableList</div><div class="obj-api">ActionableList</div></div></div>
+        <p class="obj-desc">A dynamically generated list of prioritized target accounts or contacts for a rep's daily workflow. Driven by territory scores, cycle goals, and AI recommendations — the backbone of intelligent call planning.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-coral" data-cat="customer" data-kw="videocall remote detail virtual visit HCP video meeting engagement">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-video"></i></div>
+          <div><div class="obj-name">VideoCall</div><div class="obj-api">VideoCall</div></div></div>
+        <p class="obj-desc">Represents a virtual/remote HCP engagement session. Records participants, duration, products discussed, and connects to ProviderVisit for unified call reporting across in-person and remote channels.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HEALTHCARE PROVIDER DATA -->
+  <div class="section" data-scat="provider">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:var(--purple-bg);"><i class="ti ti-user-heart" style="color:var(--purple);"></i></div>
+      <div class="sec-title">Healthcare Provider Data</div>
+      <div class="sec-count">8 objects</div>
+    </div>
+    <div class="obj-grid">
+
+      <div class="obj-card c-purple" data-cat="provider" data-kw="healthcareprovider HCP physician NPI prescriber credentials DEA">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-user-md"></i></div>
+          <div><div class="obj-name">HealthcareProvider</div><div class="obj-api">HealthcareProvider</div></div></div>
+        <p class="obj-desc">The master record for a healthcare professional. Extends Contact with credentials, DEA/NPI, specialties, and prescribing patterns. Central to rep targeting, MSL engagement, and patient referral tracking.</p>
+        <div class="obj-tags"><span class="tag hc">Health Cloud</span></div>
+      </div>
+
+      <div class="obj-card c-blue" data-cat="provider" data-kw="healthcareproviderNPI NPI national provider identifier registry number">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-id-badge-2"></i></div>
+          <div><div class="obj-name">HealthcareProviderNpi</div><div class="obj-api">HealthcareProviderNpi</div></div></div>
+        <p class="obj-desc">Stores one or more NPI numbers for a provider. Supports multi-NPI scenarios and is used for prescribing data matching, payer lookups, and Sunshine Act spend aggregation by NPI.</p>
+        <div class="obj-tags"><span class="tag hc">Health Cloud</span></div>
+      </div>
+
+      <div class="obj-card c-teal" data-cat="provider" data-kw="healthcareproviderspecialty specialty taxonomy codes targeting segmentation">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-award"></i></div>
+          <div><div class="obj-name">HealthcareProviderSpecialty</div><div class="obj-api">HealthcareProviderSpecialty</div></div></div>
+        <p class="obj-desc">Links a provider to one or more medical specialties with taxonomy codes. Used for territory alignment, HCP segmentation, and targeted product messaging based on therapeutic area.</p>
+        <div class="obj-tags"><span class="tag hc">Health Cloud</span></div>
+      </div>
+
+      <div class="obj-card c-coral" data-cat="provider" data-kw="provideraffiliation hospital group practice health system affiliation">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-building-hospital"></i></div>
+          <div><div class="obj-name">ProviderAffiliation</div><div class="obj-api">ProviderAffiliation</div></div></div>
+        <p class="obj-desc">Records a provider's affiliation with a hospital, group practice, or health system. Enables account hierarchy mapping and understanding of institutional influence on prescribing decisions.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-purple" data-cat="provider" data-kw="healthcarefacility hospital clinic infusion center site location facility">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-building-community"></i></div>
+          <div><div class="obj-name">HealthcareFacility</div><div class="obj-api">HealthcareFacility</div></div></div>
+        <p class="obj-desc">Represents a physical care delivery site — hospital, clinic, infusion center. Stores location, facility type, and services offered. Used in territory alignment and patient site-of-care tracking.</p>
+        <div class="obj-tags"><span class="tag hc">Health Cloud</span></div>
+      </div>
+
+      <div class="obj-card c-blue" data-cat="provider" data-kw="providersamplelimit sample limit PDMA FDA compliance PDR">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-package"></i></div>
+          <div><div class="obj-name">ProviderSampleLimit</div><div class="obj-api">ProviderSampleLimit</div></div></div>
+        <p class="obj-desc">Sets the maximum number of drug samples that can be distributed to a specific provider per period. Ensures compliance with FDA sample management regulations (PDMA) and tracks against limits in real time.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-green" data-cat="provider" data-kw="boardcertification board certification credential specialty provider qualification">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-certificate"></i></div>
+          <div><div class="obj-name">BoardCertification</div><div class="obj-api">BoardCertification</div></div></div>
+        <p class="obj-desc">Stores a provider's board certifications with certifying body, specialty, and expiry date. Used to validate provider qualifications for restricted or specialty product access programs and HUB enrollment.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-violet" data-cat="provider" data-kw="healthcareproviderservice service offered provider procedure service type">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-stethoscope"></i></div>
+          <div><div class="obj-name">HealthcareProviderService</div><div class="obj-api">HealthcareProviderService</div></div></div>
+        <p class="obj-desc">Records specific services a provider offers (infusions, surgery, diagnostics). Used in find-a-provider search to match patients to providers who can deliver their specific care needs.</p>
+        <div class="obj-tags"><span class="tag hc">Health Cloud</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MEDTECH -->
+  <div class="section" data-scat="medtech">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:var(--coral-bg);"><i class="ti ti-device-medical" style="color:var(--coral);"></i></div>
+      <div class="sec-title">MedTech Commercial Engagement</div>
+      <div class="sec-count">6 objects</div>
+    </div>
+    <div class="obj-grid">
+
+      <div class="obj-card c-coral" data-cat="medtech" data-kw="careregistereddevice device implant wearable serial patient device registered">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-device-heart-monitor"></i></div>
+          <div><div class="obj-name">CareRegisteredDevice</div><div class="obj-api">CareRegisteredDevice</div></div></div>
+        <p class="obj-desc">Tracks a medical device registered to a patient — implant, wearable, or durable equipment. Stores serial number, lot, implant date, and location. Enables recall management and device lifecycle tracking.</p>
+        <div class="obj-tags"><span class="tag medtech">MedTech</span></div>
+      </div>
+
+      <div class="obj-card c-blue" data-cat="medtech" data-kw="serializedproduct device inventory serialized lot UDI unique device identifier">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-barcode"></i></div>
+          <div><div class="obj-name">SerializedProduct</div><div class="obj-api">SerializedProduct</div></div></div>
+        <p class="obj-desc">Represents a single serialized unit of a medical device with its unique ID. Powers device-level traceability from manufacturing through patient implant — critical for UDI compliance and recall readiness.</p>
+        <div class="obj-tags"><span class="tag medtech">MedTech</span></div>
+      </div>
+
+      <div class="obj-card c-teal" data-cat="medtech" data-kw="productionbatch lot batch manufacturing expiry quality status recall">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-box-seam"></i></div>
+          <div><div class="obj-name">ProductionBatch</div><div class="obj-api">ProductionBatch</div></div></div>
+        <p class="obj-desc">Groups serialized products into manufacturing batches/lots with expiry and quality status. Enables lot-level recall, inventory management, and chain-of-custody tracking for regulated products.</p>
+        <div class="obj-tags"><span class="tag medtech">MedTech</span></div>
+      </div>
+
+      <div class="obj-card c-purple" data-cat="medtech" data-kw="inventoryoperation consignment trunk stock field inventory movement transfer">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-truck-delivery"></i></div>
+          <div><div class="obj-name">InventoryOperation</div><div class="obj-api">InventoryOperation</div></div></div>
+        <p class="obj-desc">Records inventory movements — consignments, transfers, and adjustments for field-held or hospital stock. Critical for MedTech reps managing loaner kits and trunk stock in the field.</p>
+        <div class="obj-tags"><span class="tag medtech">MedTech</span></div>
+      </div>
+
+      <div class="obj-card c-amber" data-cat="medtech" data-kw="inventorycountassessment inventory count physical count audit assessment">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-calculator"></i></div>
+          <div><div class="obj-name">InventoryCountAssessment</div><div class="obj-api">InventoryCountAssessment</div></div></div>
+        <p class="obj-desc">Manages a periodic physical inventory count or audit for a location or rep's stock. Compares expected vs. actual quantities and flags discrepancies for reconciliation — required for regulated device inventory.</p>
+        <div class="obj-tags"><span class="tag medtech">MedTech</span></div>
+      </div>
+
+      <div class="obj-card c-green" data-cat="medtech" data-kw="devicesyncsum device data sync IoT remote monitoring wearable data">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-wifi"></i></div>
+          <div><div class="obj-name">DeviceSyncSummary</div><div class="obj-api">DeviceSyncSummary</div></div></div>
+        <p class="obj-desc">Summarizes data synced from a connected medical device (e.g., remote patient monitoring). Aggregates readings, sync timestamps, and anomalies — enabling proactive patient intervention workflows.</p>
+        <div class="obj-tags"><span class="tag medtech">MedTech</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INVENTORY & PRODUCT -->
+  <div class="section" data-scat="inventory">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:var(--amber-bg);"><i class="ti ti-package" style="color:var(--amber);"></i></div>
+      <div class="sec-title">Inventory &amp; Product Management</div>
+      <div class="sec-count">6 objects</div>
+    </div>
+    <div class="obj-grid">
+
+      <div class="obj-card c-amber" data-cat="inventory" data-kw="productitem field stock sample product item location quantity">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-package"></i></div>
+          <div><div class="obj-name">ProductItem</div><div class="obj-api">ProductItem</div></div></div>
+        <p class="obj-desc">Represents a quantity of a product at a specific location (rep car stock, warehouse, hospital). Used to track sample and device inventory levels available for distribution or consumption.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-blue" data-cat="inventory" data-kw="producttransfer transfer move product location shipment sample transfer">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-arrows-transfer-down"></i></div>
+          <div><div class="obj-name">ProductTransfer</div><div class="obj-api">ProductTransfer</div></div></div>
+        <p class="obj-desc">Records the physical movement of product between two locations — from warehouse to rep, rep to clinic, or clinic to clinic. Creates an audit trail for sample and device chain of custody.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-teal" data-cat="inventory" data-kw="productdisbursement sample disbursement distribution HCP sample drop">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-send"></i></div>
+          <div><div class="obj-name">ProductDisbursement</div><div class="obj-api">ProductDisbursement</div></div></div>
+        <p class="obj-desc">Records the disbursement of samples or products to an HCP during a visit. Captures quantity, lot number, and provider signature — essential for PDMA sample compliance and reconciliation.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-purple" data-cat="inventory" data-kw="productrequest sample request order replenishment fulfillment">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-shopping-cart"></i></div>
+          <div><div class="obj-name">ProductRequest</div><div class="obj-api">ProductRequest</div></div></div>
+        <p class="obj-desc">Manages a request to replenish or order product (samples, devices). Links to fulfillment workflows to ensure reps and field teams have inventory available when they need it.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-coral" data-cat="inventory" data-kw="productterritoryavailability territory availability product access restriction">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-map-2"></i></div>
+          <div><div class="obj-name">ProductTerritoryAvailability</div><div class="obj-api">ProductTerritoryAvailability</div></div></div>
+        <p class="obj-desc">Controls which products are available to reps in a given territory. Supports launch sequencing, market access restrictions, and product access configurations per geographic or business territory.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-green" data-cat="inventory" data-kw="custodychainentry custody chain audit trail chain of custody controlled substance">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-git-commit"></i></div>
+          <div><div class="obj-name">CustodyChainEntry</div><div class="obj-api">CustodyChainEntry</div></div></div>
+        <p class="obj-desc">Creates an immutable audit log entry in a product's chain of custody — every transfer, receipt, and disbursement is logged. Critical for controlled substances and regulated device traceability requirements.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TERRITORY & PLANNING -->
+  <div class="section" data-scat="territory">
+    <div class="sec-header">
+      <div class="sec-icon" style="background:var(--teal-bg);"><i class="ti ti-map" style="color:var(--teal);"></i></div>
+      <div class="sec-title">Territory Management &amp; Planning</div>
+      <div class="sec-count">6 objects</div>
+    </div>
+    <div class="obj-grid">
+
+      <div class="obj-card c-teal" data-cat="territory" data-kw="territoryaccountscore account score priority targeting AI recommendation">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-chart-bar"></i></div>
+          <div><div class="obj-name">TerritoryAccountScore</div><div class="obj-api">TerritoryAccountScore</div></div></div>
+        <p class="obj-desc">Stores an AI or rules-driven priority score for each account within a territory. Used by ActionableList to rank accounts for daily call planning — ensuring reps focus on the highest-opportunity targets.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-blue" data-cat="territory" data-kw="territorybusinessplan business plan territory strategy annual plan objectives">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-report-analytics"></i></div>
+          <div><div class="obj-name">TerritoryBusinessPlan</div><div class="obj-api">TerritoryBusinessPlan</div></div></div>
+        <p class="obj-desc">Captures a rep's or manager's annual territory business plan with goals, strategies, and tactics per product. Drives alignment between field planning and organizational commercial objectives.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-purple" data-cat="territory" data-kw="goaldefinition goal definition metric KPI performance indicator type">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-flag"></i></div>
+          <div><div class="obj-name">GoalDefinition</div><div class="obj-api">GoalDefinition</div></div></div>
+        <p class="obj-desc">Defines the type and parameters of a performance goal — call frequency, sample targets, revenue quotas. Used to configure goal-based tracking across territories, reps, and time periods.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-coral" data-cat="territory" data-kw="goalassignment goal assignment rep territory product performance target">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-user-check"></i></div>
+          <div><div class="obj-name">GoalAssignment</div><div class="obj-api">GoalAssignment</div></div></div>
+        <p class="obj-desc">Assigns a GoalDefinition to a specific rep, territory, or team for a time period. The junction between goal templates and field execution — actual performance is measured against these assignments.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-amber" data-cat="territory" data-kw="provideractivitygoal call goal activity goal rep target frequency">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-checkup-list"></i></div>
+          <div><div class="obj-name">ProviderActivityGoal</div><div class="obj-api">ProviderActivityGoal</div></div></div>
+        <p class="obj-desc">Sets a specific call or activity target for a rep with a particular provider or account segment. Used in cycle planning to define exactly how many visits each HCP tier should receive per period.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+      <div class="obj-card c-green" data-cat="territory" data-kw="indicatorresult KPI result performance metric actual value measurement">
+        <div class="obj-head"><div class="obj-ico"><i class="ti ti-graph"></i></div>
+          <div><div class="obj-name">IndicatorResult</div><div class="obj-api">IndicatorResult</div></div></div>
+        <p class="obj-desc">Stores actual performance values against a defined KPI or indicator for a period. Powers real-time attainment dashboards — comparing target vs. actual for visits, samples, coverage, and revenue.</p>
+        <div class="obj-tags"><span class="tag lsc">LSC Specific</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="empty-objs" class="empty-state">
+    <i class="ti ti-search-off"></i>
+    No objects match your search or filter. Try a different term.
+  </div>
+
+</div><!-- /tab-objects -->
+
+
+<!-- ══════════════ TAB 2: FUNCTIONALITY ══════════════ -->
+<div id="tab-features" class="tab-content">
+
+  <div class="func-hero">
+    <div class="hero-eyebrow">Built-in Platform Capabilities</div>
+    <h1 style="font-family:'DM Serif Display',serif;font-size:40px;font-weight:400;line-height:1.15;color:var(--text);max-width:700px;margin-bottom:16px;">Powerful capabilities <em style="color:var(--teal);font-style:italic;">out of the box</em></h1>
+    <p class="hero-desc">Salesforce Life Sciences Cloud ships with these pre-built capabilities. Each section explains how it works and shows a concrete real-world example.</p>
+  </div>
+
+  <div class="func-grid">
+
+    <!-- 1. THERAPY ORCHESTRATION -->
+    <div class="func-card open" id="fc-1">
+      <div class="func-card-hdr" onclick="togfunc('fc-1')">
+        <div class="func-ico teal"><i class="ti ti-network"></i></div>
+        <div style="flex:1">
+          <div class="func-title">Therapy Orchestration via Action Plans</div>
+          <div class="func-sub">Multi-step, conditional workflows that automate the entire patient journey from enrollment through therapy completion.</div>
+        </div>
+        <i class="ti ti-chevron-down func-chev"></i>
+      </div>
+      <div class="func-body">
+        <div class="func-body-inner">
+          <div class="func-how">
+            <h4>How it works</h4>
+            <p>ActionPlanTemplate defines a reusable checklist of tasks. When a patient enrolls, an ActionPlan is instantiated, creating individual ActionPlanItems assigned to case managers or automated processes.</p>
+            <p>Steps can be conditional — e.g., "only trigger Step 4 if BV result = Denied." Plans track completion percentage, send reminders, and auto-escalate overdue tasks using Flows and platform events.</p>
+            <div class="chips">
+              <span class="chip"><i class="ti ti-check"></i> Reduces manual coordination</span>
+              <span class="chip"><i class="ti ti-check"></i> Consistent patient experience</span>
+              <span class="chip"><i class="ti ti-check"></i> Auditable task trail</span>
+            </div>
+          </div>
+          <div class="func-ex">
+            <h4>Example — specialty drug onboarding</h4>
+            <div class="example-flow">
+              <div class="flow-step"><div class="snum teal">1</div><div class="stxt"><strong>Enrollment received</strong> — ActionPlan auto-created for new enrollee from template</div></div>
+              <div class="flow-step"><div class="snum teal">2</div><div class="stxt"><strong>BV task assigned</strong> to benefits verification specialist (Day 1)</div></div>
+              <div class="flow-step"><div class="snum teal">3</div><div class="stxt"><strong>If covered:</strong> PA task fires. <strong>If denied:</strong> Appeal or PAP task triggers instead</div></div>
+              <div class="flow-step"><div class="snum teal">4</div><div class="stxt"><strong>Patient education call</strong> task scheduled when PA is approved</div></div>
+              <div class="flow-step"><div class="snum teal">5</div><div class="stxt"><strong>Pharmacy coordination</strong> task auto-assigned to fulfillment team to ship</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. BV & PA -->
+    <div class="func-card" id="fc-2">
+      <div class="func-card-hdr" onclick="togfunc('fc-2')">
+        <div class="func-ico blue"><i class="ti ti-shield-check"></i></div>
+        <div style="flex:1">
+          <div class="func-title">Benefits Verification &amp; Prior Authorization</div>
+          <div class="func-sub">End-to-end hub services workflows for BV and PA with configurable payer-specific forms and real-time status tracking.</div>
+        </div>
+        <i class="ti ti-chevron-down func-chev"></i>
+      </div>
+      <div class="func-body">
+        <div class="func-body-inner">
+          <div class="func-how">
+            <h4>How it works</h4>
+            <p>CareBenefitVerifyRequest stores all BV inputs. CareRequestConfiguration metadata type makes each payer's required fields present dynamically — no duplicate forms to build and maintain.</p>
+            <p>Results populate CoverageBenefit and PlanBenefit objects. When coverage is confirmed, the CarePreauth workflow auto-launches with pre-filled patient and drug data, reducing dual-entry errors significantly.</p>
+            <div class="chips">
+              <span class="chip"><i class="ti ti-check"></i> Real-time status visibility</span>
+              <span class="chip"><i class="ti ti-check"></i> Payer-specific form config</span>
+              <span class="chip"><i class="ti ti-check"></i> BV auto-launches PA</span>
+            </div>
+          </div>
+          <div class="func-ex">
+            <h4>Example — rare disease hub</h4>
+            <div class="example-flow">
+              <div class="flow-step"><div class="snum blue">1</div><div class="stxt"><strong>Script received</strong> — BV form opens, payer fields auto-populate from MemberPlan</div></div>
+              <div class="flow-step"><div class="snum blue">2</div><div class="stxt"><strong>BV submitted</strong> — API call to payer; coverage result stored in CoverageBenefit</div></div>
+              <div class="flow-step"><div class="snum blue">3</div><div class="stxt"><strong>PA required:</strong> CarePreauth record auto-created with drug and diagnosis pre-filled</div></div>
+              <div class="flow-step"><div class="snum blue">4</div><div class="stxt"><strong>PA approved</strong> — platform event fires, fulfillment team notified automatically</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. SCHEDULING -->
+    <div class="func-card" id="fc-3">
+      <div class="func-card-hdr" onclick="togfunc('fc-3')">
+        <div class="func-ico purple"><i class="ti ti-calendar-time"></i></div>
+        <div style="flex:1">
+          <div class="func-title">Multi-Step Scheduling &amp; Intelligent Visit Planning</div>
+          <div class="func-sub">AI-driven call planning with territory alignment, cycle goal tracking, and offline mobile support for field reps and MSLs.</div>
+        </div>
+        <i class="ti ti-chevron-down func-chev"></i>
+      </div>
+      <div class="func-body">
+        <div class="func-body-inner">
+          <div class="func-how">
+            <h4>How it works</h4>
+            <p>ActivityPlan and GoalDefinition define how many times a rep should call on each account segment per cycle. TerritoryAccountScore ranks accounts by prescribing potential and last interaction date using AI or configurable rules.</p>
+            <p>The rep's ActionableList is pre-populated with highest-priority HCPs for the day. After each ProviderVisit, actuals are measured against plan in real-time via IndicatorResult — and manager dashboards update instantly.</p>
+            <div class="chips">
+              <span class="chip"><i class="ti ti-check"></i> AI-prioritized daily lists</span>
+              <span class="chip"><i class="ti ti-check"></i> Offline mobile capture</span>
+              <span class="chip"><i class="ti ti-check"></i> Real-time cycle attainment</span>
+            </div>
+          </div>
+          <div class="func-ex">
+            <h4>Example — oncology rep daily workflow</h4>
+            <div class="example-flow">
+              <div class="flow-step"><div class="snum purple">1</div><div class="stxt"><strong>Manager sets goals:</strong> Tier-1 oncologists seen 4x/month, Tier-2 seen 2x</div></div>
+              <div class="flow-step"><div class="snum purple">2</div><div class="stxt"><strong>Rep opens mobile app</strong> — top 6 priority HCPs displayed for today based on score</div></div>
+              <div class="flow-step"><div class="snum purple">3</div><div class="stxt"><strong>Visit logged offline</strong> — product detail, samples, sentiment captured; syncs when online</div></div>
+              <div class="flow-step"><div class="snum purple">4</div><div class="stxt"><strong>Cycle dashboard:</strong> Manager sees 68% of target accounts reached with 3 weeks left</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. CLM -->
+    <div class="func-card" id="fc-4">
+      <div class="func-card-hdr" onclick="togfunc('fc-4')">
+        <div class="func-ico coral"><i class="ti ti-device-tablet"></i></div>
+        <div style="flex:1">
+          <div class="func-title">Closed Loop Marketing (CLM) &amp; Content Engagement</div>
+          <div class="func-sub">Interactive e-detailing with slide-level click-stream analytics, MLR content control, and content effectiveness reporting tied back to prescribing data.</div>
+        </div>
+        <i class="ti ti-chevron-down func-chev"></i>
+      </div>
+      <div class="func-body">
+        <div class="func-body-inner">
+          <div class="func-how">
+            <h4>How it works</h4>
+            <p>Presentation and PresentationPage objects define slide decks distributed to the field. During a visit, the system records every page transition via PresentationClickStrmEntry — capturing which slides were shown and for how long.</p>
+            <p>Content teams analyze PrstCntntUsageSummary data to see which messages resonate, which slides are skipped, and how content exposure correlates with prescribing behavior — feeding back into content strategy.</p>
+            <div class="chips">
+              <span class="chip"><i class="ti ti-check"></i> Slide-level engagement data</span>
+              <span class="chip"><i class="ti ti-check"></i> MLR-approved content control</span>
+              <span class="chip"><i class="ti ti-check"></i> Consent-aware distribution</span>
+            </div>
+          </div>
+          <div class="func-ex">
+            <h4>Example — launch brand detail aid</h4>
+            <div class="example-flow">
+              <div class="flow-step"><div class="snum coral">1</div><div class="stxt"><strong>MLR-approved deck uploaded</strong> — pages tagged by product and indication</div></div>
+              <div class="flow-step"><div class="snum coral">2</div><div class="stxt"><strong>Rep presents to cardiologist</strong> — 45 sec on efficacy slide, 8 sec on safety slide recorded</div></div>
+              <div class="flow-step"><div class="snum coral">3</div><div class="stxt"><strong>Pattern identified:</strong> safety slide skipped across 1,200 visits by 80% of reps</div></div>
+              <div class="flow-step"><div class="snum coral">4</div><div class="stxt"><strong>Slide redesigned</strong> — next month safety engagement increases 3x</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. ADVERSE EVENT -->
+    <div class="func-card" id="fc-5">
+      <div class="func-card-hdr" onclick="togfunc('fc-5')">
+        <div class="func-ico amber"><i class="ti ti-alert-triangle"></i></div>
+        <div style="flex:1">
+          <div class="func-title">Adverse Event &amp; Pharmacovigilance Management</div>
+          <div class="func-sub">Structured capture, MedDRA coding, 15-day timer enforcement, and regulatory reporting of adverse drug reactions across all intake channels.</div>
+        </div>
+        <i class="ti ti-chevron-down func-chev"></i>
+      </div>
+      <div class="func-body">
+        <div class="func-body-inner">
+          <div class="func-how">
+            <h4>How it works</h4>
+            <p>When an AE is reported (patient call, rep visit, or digital channel), an AdverseEventEntry record is created. Related objects — AdverseEventCause, AdverseEventOutcome, AdverseEventParty — build the complete MedWatch/E2B safety narrative.</p>
+            <p>LSC workflows automatically set 15-day expedited reporting timers for serious events and trigger alerts to PV teams before FDA deadlines. MedDRA coding is captured in AdverseEventOutcome for regulatory submission.</p>
+            <div class="chips">
+              <span class="chip"><i class="ti ti-check"></i> Auto 15-day timer</span>
+              <span class="chip"><i class="ti ti-check"></i> MedDRA-coded outcomes</span>
+              <span class="chip"><i class="ti ti-check"></i> Multi-channel AE intake</span>
+            </div>
+          </div>
+          <div class="func-ex">
+            <h4>Example — inbound safety call to hub</h4>
+            <div class="example-flow">
+              <div class="flow-step"><div class="snum amber">1</div><div class="stxt"><strong>Patient calls hub</strong> reporting unexpected rash after starting drug on Day 3</div></div>
+              <div class="flow-step"><div class="snum amber">2</div><div class="stxt"><strong>Case manager creates AdverseEventEntry</strong> — product, dose, onset date, event description captured</div></div>
+              <div class="flow-step"><div class="snum amber">3</div><div class="stxt"><strong>Seriousness = Serious</strong> — 15-day countdown timer fires, PV team auto-alerted</div></div>
+              <div class="flow-step"><div class="snum amber">4</div><div class="stxt"><strong>PV team codes with MedDRA</strong>, adds narrative — report exported for FDA E2B submission</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. CLINICAL TRIAL -->
+    <div class="func-card" id="fc-6">
+      <div class="func-card-hdr" onclick="togfunc('fc-6')">
+        <div class="func-ico green"><i class="ti ti-microscope"></i></div>
+        <div style="flex:1">
+          <div class="func-title">Clinical Trial Site Activation &amp; Patient Recruitment</div>
+          <div class="func-sub">Built-in study management covering site activation, EHR-driven patient screening, automated randomization, and study-level analytics.</div>
+        </div>
+        <i class="ti ti-chevron-down func-chev"></i>
+      </div>
+      <div class="func-body">
+        <div class="func-body-inner">
+          <div class="func-how">
+            <h4>How it works</h4>
+            <p>ResearchStudy is the master record. CareProgramSite activates investigator sites and tracks contracts. Patient matching uses HealthCondition and MedicationStatement to identify candidates, creating ResearchStudyCandidate records for eligible patients.</p>
+            <p>The randomization engine (ResearchStdyRandomization + RsrchStdyRandomizationBlock) automates stratified or block randomization when a candidate is confirmed — assigning them to the correct ResearchStudyCmprGroup arm without manual intervention.</p>
+            <div class="chips">
+              <span class="chip"><i class="ti ti-check"></i> EHR-driven patient matching</span>
+              <span class="chip"><i class="ti ti-check"></i> Automated randomization</span>
+              <span class="chip"><i class="ti ti-check"></i> Site performance metrics</span>
+            </div>
+          </div>
+          <div class="func-ex">
+            <h4>Example — Phase III recruitment</h4>
+            <div class="example-flow">
+              <div class="flow-step"><div class="snum green">1</div><div class="stxt"><strong>Study configured</strong> — inclusion/exclusion criteria set; 15 investigator sites activated</div></div>
+              <div class="flow-step"><div class="snum green">2</div><div class="stxt"><strong>Patient matching runs</strong> — 240 candidates identified from EHR ICD code criteria</div></div>
+              <div class="flow-step"><div class="snum green">3</div><div class="stxt"><strong>Site coordinator screens patient</strong> — eligibility confirmed, consent obtained, candidate confirmed</div></div>
+              <div class="flow-step"><div class="snum green">4</div><div class="stxt"><strong>Randomization fires</strong> — patient auto-assigned to Treatment Arm B per block rules</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. SUNSHINE ACT -->
+    <div class="func-card" id="fc-7">
+      <div class="func-card-hdr" onclick="togfunc('fc-7')">
+        <div class="func-ico violet"><i class="ti ti-sun"></i></div>
+        <div style="flex:1">
+          <div class="func-title">Aggregate Spend &amp; Sunshine Act Compliance</div>
+          <div class="func-sub">Automated tracking of all HCP/HCO transfers of value with NPI-level aggregation, threshold alerts, and CMS Open Payments export.</div>
+        </div>
+        <i class="ti ti-chevron-down func-chev"></i>
+      </div>
+      <div class="func-body">
+        <div class="func-body-inner">
+          <div class="func-how">
+            <h4>How it works</h4>
+            <p>Expense and ExpenseParticipant capture every transfer of value to an HCP — meals, consulting fees, speaker honoraria. MngEvent ties events to all attendees and their allocated spend amounts.</p>
+            <p>LSC aggregates spend by NPI via HealthcareProviderNpi. Configurable thresholds trigger alerts when a provider approaches reporting limits. At year-end, aggregate spend data feeds CMS Open Payments reporting workflows automatically.</p>
+            <div class="chips">
+              <span class="chip"><i class="ti ti-check"></i> Auto NPI-level aggregation</span>
+              <span class="chip"><i class="ti ti-check"></i> Threshold alerts</span>
+              <span class="chip"><i class="ti ti-check"></i> CMS Open Payments export</span>
+            </div>
+          </div>
+          <div class="func-ex">
+            <h4>Example — speaker program dinner</h4>
+            <div class="example-flow">
+              <div class="flow-step"><div class="snum violet">1</div><div class="stxt"><strong>Rep logs $240 dinner</strong> for 4 cardiologists at a speaker event</div></div>
+              <div class="flow-step"><div class="snum violet">2</div><div class="stxt"><strong>$60 allocated per HCP</strong> via ExpenseParticipant, linked to each NPI automatically</div></div>
+              <div class="flow-step"><div class="snum violet">3</div><div class="stxt"><strong>Dr. Smith's total hits $400 threshold</strong> — compliance team auto-alerted before year-end</div></div>
+              <div class="flow-step"><div class="snum violet">4</div><div class="stxt"><strong>Year-end export:</strong> all 823 HCPs' spend formatted for CMS submission in one click</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. PROVIDER SEARCH -->
+    <div class="func-card" id="fc-8">
+      <div class="func-card-hdr" onclick="togfunc('fc-8')">
+        <div class="func-ico teal"><i class="ti ti-search"></i></div>
+        <div style="flex:1">
+          <div class="func-title">Provider Search &amp; Care Team Directory</div>
+          <div class="func-sub">Configurable provider directory with specialty, location, network, and custom attribute filtering — embeddable in patient portals or care management apps.</div>
+        </div>
+        <i class="ti ti-chevron-down func-chev"></i>
+      </div>
+      <div class="func-body">
+        <div class="func-body-inner">
+          <div class="func-how">
+            <h4>How it works</h4>
+            <p>CareProviderSearchConfig defines what fields are searchable — specialty, distance, language, network status. CareProviderSearchableField metadata controls which attributes surface in results and what filters appear in the UI, all without custom code.</p>
+            <p>The search API indexes data from HealthcareProvider, HealthcareProviderSpecialty, and HealthcareFacility objects. It can be embedded in an Experience Cloud portal or used by case managers to find appropriate referral targets.</p>
+            <div class="chips">
+              <span class="chip"><i class="ti ti-check"></i> No-code configuration</span>
+              <span class="chip"><i class="ti ti-check"></i> Portal-embeddable</span>
+              <span class="chip"><i class="ti ti-check"></i> Network and specialty filters</span>
+            </div>
+          </div>
+          <div class="func-ex">
+            <h4>Example — patient portal "find a specialist"</h4>
+            <div class="example-flow">
+              <div class="flow-step"><div class="snum teal">1</div><div class="stxt"><strong>Patient searches</strong> "neurologist within 10 miles, accepting new patients" on portal</div></div>
+              <div class="flow-step"><div class="snum teal">2</div><div class="stxt"><strong>Search queries</strong> HealthcareProvider + Specialty + Facility + network data in real-time</div></div>
+              <div class="flow-step"><div class="snum teal">3</div><div class="stxt"><strong>12 results returned</strong> with NPI, hours, languages spoken, and hospital affiliation</div></div>
+              <div class="flow-step"><div class="snum teal">4</div><div class="stxt"><strong>Patient selects provider</strong> — referral request or appointment booking triggered directly</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. DEVICE SYNC / IoT -->
+    <div class="func-card" id="fc-9">
+      <div class="func-card-hdr" onclick="togfunc('fc-9')">
+        <div class="func-ico coral"><i class="ti ti-wifi"></i></div>
+        <div style="flex:1">
+          <div class="func-title">Connected Device &amp; Remote Patient Monitoring</div>
+          <div class="func-sub">Sync data from IoT-connected medical devices, wearables, and remote monitors to trigger proactive care interventions and safety alerts.</div>
+        </div>
+        <i class="ti ti-chevron-down func-chev"></i>
+      </div>
+      <div class="func-body">
+        <div class="func-body-inner">
+          <div class="func-how">
+            <h4>How it works</h4>
+            <p>DeviceSyncSummary and DeviceSyncTransaction objects receive and store data pushed from connected devices via API or middleware. Each reading is recorded as a DeviceSyncTransactionRecord with timestamp, metric type, and value.</p>
+            <p>Configurable thresholds trigger platform events when readings fall outside safe ranges. These events launch action plan tasks, ClinicalAlert notifications, or escalate to nursing staff — completing the loop between the device and the care team.</p>
+            <div class="chips">
+              <span class="chip"><i class="ti ti-check"></i> API-based device ingestion</span>
+              <span class="chip"><i class="ti ti-check"></i> Threshold-based alerting</span>
+              <span class="chip"><i class="ti ti-check"></i> Automatic care team escalation</span>
+            </div>
+          </div>
+          <div class="func-ex">
+            <h4>Example — remote cardiac monitor</h4>
+            <div class="example-flow">
+              <div class="flow-step"><div class="snum coral">1</div><div class="stxt"><strong>Cardiac monitor syncs</strong> daily readings — HR, rhythm, SpO2 — to DeviceSyncSummary</div></div>
+              <div class="flow-step"><div class="snum coral">2</div><div class="stxt"><strong>Irregular rhythm detected</strong> — reading stored as DeviceSyncTransactionRecord, threshold breached</div></div>
+              <div class="flow-step"><div class="snum coral">3</div><div class="stxt"><strong>Platform event fires</strong> — ClinicalAlert created, nurse notified within 5 minutes</div></div>
+              <div class="flow-step"><div class="snum coral">4</div><div class="stxt"><strong>Nurse reviews alert</strong>, calls patient, schedules same-day telehealth visit via ClinicalEncounter</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /tab-features -->
+
+<script>
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function togfunc(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+let activeCat = 'all';
+
+function setcat(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll('.fpill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = (document.getElementById('obj-search').value || '').toLowerCase().trim();
+  let anyVisible = false;
+
+  document.querySelectorAll('.section').forEach(sec => {
+    const scat = sec.getAttribute('data-scat');
+    let secVis = false;
+    sec.querySelectorAll('.obj-card').forEach(card => {
+      const ccat = card.getAttribute('data-cat');
+      const kw   = (card.getAttribute('data-kw') || '').toLowerCase();
+      const matchCat = activeCat === 'all' || ccat === activeCat;
+      const matchQ   = !q || kw.includes(q);
+      const show = matchCat && matchQ;
+      card.style.display = show ? '' : 'none';
+      if (show) { secVis = true; anyVisible = true; }
+    });
+    sec.style.display = secVis ? '' : 'none';
+  });
+
+  document.getElementById('empty-objs').style.display = anyVisible ? 'none' : 'block';
+}
+</script>
+</body>
+</html>
